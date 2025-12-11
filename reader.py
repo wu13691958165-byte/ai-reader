@@ -6,106 +6,106 @@ import os
 import time
 from openai import OpenAI
 
-# --- 1. 页面配置与超级美化 (CSS Magic) ---
-st.set_page_config(page_title="DeepRead - AI知识胶囊", layout="centered", page_icon="🎧")
+# --- 1. 页面配置 ---
+st.set_page_config(page_title="DeepRead", layout="centered", page_icon="🎧")
 
-# 注入自定义 CSS，这是整容手术的核心
+# --- 2. 注入 iOS 风格 CSS (核心魔法) ---
 st.markdown("""
 <style>
-    /* 全局字体与背景 */
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
-    html, body, [class*="css"] {
-        font-family: 'Noto Sans SC', sans-serif;
-        background-color: #F7F9FC; /* 极淡的灰蓝色背景 */
-    }
-
-    /* 隐藏 Streamlit 默认元素 */
+    /* 全局去噪 */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     header {visibility: hidden;}
-
-    /* 主标题样式 (参考图0的大标题) */
-    .main-title {
-        font-size: 3.5rem;
-        font-weight: 800;
-        color: #1E293B; /* 深色蓝灰 */
-        text-align: center;
-        margin-top: 40px;
-        margin-bottom: 10px;
-        letter-spacing: -1px;
-    }
-    .sub-title {
-        text-align: center;
-        color: #64748B;
-        font-size: 1.1rem;
-        margin-bottom: 50px;
+    
+    /* 背景色：高级灰 */
+    .stApp {
+        background-color: #F5F5F7;
     }
 
-    /* 卡片容器样式 (参考图11的卡片布局) */
-    .content-card {
-        background-color: #FFFFFF;
+    /* 模拟 App 的卡片质感 (毛玻璃) */
+    .app-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 24px;
         padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-        margin-bottom: 25px;
-        border: 1px solid #E2E8F0;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        margin-bottom: 20px;
     }
 
-    /* 美化输入框 */
-    .stTextInput > div > div > input {
-        border-radius: 12px;
-        border: 2px solid #E2E8F0;
-        padding: 15px;
-        font-size: 1rem;
-        transition: all 0.3s;
+    /* 标题样式 */
+    .hero-title {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #1D1D1F;
+        text-align: center;
+        margin-bottom: 5px;
+        letter-spacing: -0.5px;
     }
-    .stTextInput > div > div > input:focus {
-        border-color: #3B82F6; /* 聚焦时变蓝 */
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    .hero-subtitle {
+        font-size: 0.9rem;
+        color: #86868B;
+        text-align: center;
+        margin-bottom: 30px;
     }
 
-    /* 美化按钮 */
+    /* 按钮美化：仿 iOS 按钮 */
     .stButton > button {
-        border-radius: 12px;
-        background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); /* 科技蓝渐变 */
+        width: 100%;
+        border-radius: 18px;
+        background-color: #007AFF;
         color: white;
-        font-weight: bold;
-        padding: 15px 30px;
+        font-weight: 600;
+        padding: 12px 0;
         border: none;
-        font-size: 1.1rem;
-        transition: all 0.3s;
-        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        transition: transform 0.1s;
     }
     .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
-    }
-    
-    /* 美化单选框 */
-    .stRadio > div {
-        background-color: #F1F5F9;
-        padding: 15px;
-        border-radius: 12px;
+        background-color: #0062CC;
+        transform: scale(0.98);
     }
 
-    /* 结果标题 */
-    .result-header {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #1E293B;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
+    /* 输入框美化 */
+    .stTextInput > div > div > input {
+        border-radius: 16px;
+        background-color: white;
+        border: 1px solid #D2D2D7;
+        padding: 12px;
     }
-    .result-icon {
-        margin-right: 10px;
-        font-size: 1.8rem;
+    
+    /* 选项卡美化 (模拟底部导航的逻辑结构) */
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 10px;
+        background-color: rgba(255,255,255,0.5);
+        padding: 10px;
+        border-radius: 20px;
+        justify-content: center;
+    }
+    .stTabs [data-baseweb="tab"] {
+        height: 50px;
+        border-radius: 12px;
+        background-color: transparent;
+        border: none;
+        color: #86868B;
+        font-weight: 600;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: #FFFFFF !important;
+        color: #1D1D1F !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    /* 去除白框的罪魁祸首 */
+    div[data-testid="stVerticalBlock"] > div {
+        margin-top: 0;
     }
 
 </style>
 """, unsafe_allow_html=True)
 
-# --- 2. 核心逻辑 (保持不变，功能最重要) ---
+# --- 3. 核心逻辑 (后端) ---
 
 def clean_text_strict(text):
     if "Markdown Content:" in text:
@@ -130,10 +130,10 @@ def ask_deepseek(text, api_key):
     client = OpenAI(api_key=api_key, base_url="https://api.deepseek.com")
     input_text = text[:4000]
     prompt = f"""
-    你是我的知识胶囊助手。请阅读文章，完成以下任务：
-    1. 用极其精炼的语言概括主旨。
-    2. 提炼 3 个反直觉或最有价值的观点，使用emoji作为列表开头。
-    3. 输出风格要像朋友聊天一样自然、简洁。
+    你是我的知识助理。请完成以下任务：
+    1. 用一句话概括主旨。
+    2. 提炼 3 个最有价值的核心观点。
+    3. 风格简洁、口语化。
     文章：{input_text}
     """
     try:
@@ -148,103 +148,137 @@ def ask_deepseek(text, api_key):
 
 def run_offline_tts(text):
     engine = pyttsx3.init()
-    # 尝试设置更自然的声音 (如果有的话)
-    voices = engine.getProperty('voices')
-    for voice in voices:
+    # 尝试设置中文语音
+    for voice in engine.getProperty('voices'):
         if 'zh' in voice.id.lower() or 'chinese' in voice.name.lower():
-            try:
-                engine.setProperty('voice', voice.id)
-                break
-            except: pass
-            
-    output_file = f"audio_{int(time.time())}.mp3"
-    engine.save_to_file(text, output_file)
+            engine.setProperty('voice', voice.id)
+            break
+    
+    filename = f"audio_{int(time.time())}.mp3"
+    engine.save_to_file(text, filename)
     engine.runAndWait()
-    return output_file
+    return filename
 
-# --- 3. 界面布局重构 ---
+def save_to_kb(summary, url):
+    if not os.path.exists("knowledge_base"):
+        os.makedirs("knowledge_base")
+    filename = f"knowledge_base/Kb_{int(time.time())}.md"
+    with open(filename, "w", encoding="utf-8") as f:
+        f.write(f"Source: {url}\n\n{summary}")
+    return filename
 
-# 头部大标题
-st.markdown('<div class="main-title">DeepRead</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">阅听万物，重塑认知 · 你的 AI 知识胶囊</div>', unsafe_allow_html=True)
+# --- 4. 界面布局 (App 结构) ---
 
-# 侧边栏（藏起来，保持主界面干净）
-with st.sidebar:
-    st.header("🔐 密钥设置")
-    try:
-        default_key = st.secrets["DEEPSEEK_KEY"]
-        api_key = default_key
-        st.success("已检测到云端密钥 ✅")
-    except:
-        api_key = st.text_input("请输入 DeepSeek API Key", type="password")
-        st.caption("本地运行时需手动输入")
+# 顶部 Logo 区域
+st.markdown('<div class="hero-title">DeepRead</div>', unsafe_allow_html=True)
+st.markdown('<div class="hero-subtitle">阅听万物 · 你的知识外脑</div>', unsafe_allow_html=True)
 
-# 主输入卡片
-st.markdown('<div class="content-card">', unsafe_allow_html=True)
-col_input, col_btn = st.columns([4, 1])
-with col_input:
-    url_input = st.text_input("文章网址", placeholder="粘贴公众号、知乎、新闻链接...", label_visibility="collapsed")
-with col_btn:
-    # 为了让按钮和输入框对齐，加一点空隙
-    st.markdown('<div style="margin-top: 2px;"></div>', unsafe_allow_html=True)
-    run_btn = st.button("🚀 生成胶囊", use_container_width=True)
+# 核心导航结构：使用 Tabs 模拟 App 底部导航
+tab_home, tab_kb, tab_me = st.tabs(["🏠 首页", "📚 知识库", "👤 我的"])
 
-mode = st.radio("处理模式", ["💡 AI 智能总结 + 朗读 精华", "📄 仅朗读原文 (机械)"], horizontal=True, label_visibility="collapsed")
-st.markdown('</div>', unsafe_allow_html=True) # 结束输入卡片
+# --- Tab 1: 首页 (功能区) ---
+with tab_home:
+    st.markdown('<div class="app-card">', unsafe_allow_html=True)
+    
+    url_input = st.text_input("文章链接", placeholder="粘贴公众号 / 知乎 / 新闻链接...")
+    
+    # 模式选择
+    mode = st.radio("选择模式", ["✨ AI 智能提炼", "📄 朗读原文"], horizontal=True, label_visibility="collapsed")
+    
+    st.markdown("<br>", unsafe_allow_html=True)
+    
+    if st.button("开始处理"):
+        # 1. 获取 API Key (优先从 Secrets 获取，没有则从 Session State 获取)
+        api_key = st.session_state.get('user_api_key', '')
+        try:
+            if not api_key: 
+                api_key = st.secrets["DEEPSEEK_KEY"]
+        except: pass
 
-
-# 结果反馈区
-if run_btn:
-    if not url_input:
-        st.toast("🫙 请先输入文章网址", icon="⚠️")
-    elif "智能" in mode and not api_key:
-        st.toast("🔑 请在侧边栏配置 API Key", icon="❌")
-    else:
-        # 开始处理的动画占位
-        with st.status("🟢 正在全速处理中...", expanded=True) as status:
-            st.write("🕸️ 正在抓取并清洗网页...")
+        if not url_input:
+            st.toast("⚠️ 请先粘贴网址")
+        elif "AI" in mode and not api_key:
+            st.toast("🔒 请先去「我的」页面配置 Key")
+        else:
+            status = st.status("正在连接知识网络...", expanded=True)
+            
+            # 抓取
+            status.write("🕸️ 正在抓取内容...")
             raw_text = get_web_content(url_input)
             
             if "Error" in raw_text:
-                status.update(label="抓取失败", state="error", expanded=False)
-                st.error("无法读取该网页，可能是反爬虫限制。")
+                status.update(label="抓取失败", state="error")
+                st.error("无法读取链接")
             else:
                 clean_text = clean_text_strict(raw_text)
                 final_content = ""
                 
-                if "智能" in mode:
-                    st.write("🧠 AI 大脑正在疯狂运转提炼精华...")
+                # AI 处理
+                if "AI" in mode:
+                    status.write("🧠 AI 正在思考...")
                     summary = ask_deepseek(clean_text, api_key)
                     if "失败" in summary:
-                        status.update(label="AI 思考失败", state="error")
+                        status.update(label="AI 报错", state="error")
                         st.error(summary)
                         st.stop()
                     final_content = summary
+                    # 自动保存
+                    save_to_kb(summary, url_input)
                 else:
-                    st.write("📄 准备朗读原文...")
-                    final_content = clean_text[:1000] # 原文截断
-
-                st.write("🎙️ 正在合成语音胶囊...")
+                    final_content = clean_text[:1000]
+                
+                # 语音
+                status.write("🎙️ 正在录制...")
                 try:
-                    audio_file = run_offline_tts(final_content)
-                    status.update(label="✅ 胶囊制作完成！", state="complete", expanded=False)
+                    audio_path = run_offline_tts(final_content)
+                    status.update(label="处理完成", state="complete", expanded=False)
                     
-                    # --- 结果展示卡片 ---
-                    st.markdown('<div class="content-card" style="border-left: 5px solid #3B82F6;">', unsafe_allow_html=True)
-                    
-                    if "智能" in mode:
-                        st.markdown('<div class="result-header"><span class="result-icon">🧠</span>AI 知识精华</div>', unsafe_allow_html=True)
-                        # 使用 Markdown 显示，支持 bold 等格式
-                        st.markdown(final_content)
-                    else:
-                         st.markdown('<div class="result-header"><span class="result-icon">📄</span>原文预览 (前1000字)</div>', unsafe_allow_html=True)
-                         st.caption(final_content)
-
-                    st.markdown('---')
-                    st.markdown('<div class="result-header"><span class="result-icon">🎧</span>点击收听</div>', unsafe_allow_html=True)
-                    st.audio(audio_file)
-                    st.markdown('</div>', unsafe_allow_html=True)
+                    st.success("✅ 已生成")
+                    st.audio(audio_path)
+                    st.info(final_content)
                     
                 except Exception as e:
-                    status.update(label="语音合成失败", state="error")
-                    st.error(f"本地语音引擎故障: {e}")
+                    status.update(label="语音失败", state="error")
+                    st.error(str(e))
+    
+    st.markdown('</div>', unsafe_allow_html=True)
+
+# --- Tab 2: 知识库 (列表区) ---
+with tab_kb:
+    st.markdown('<div class="app-card">', unsafe_allow_html=True)
+    st.markdown("### 📂 我的收藏")
+    
+    if not os.path.exists("knowledge_base"):
+        st.caption("暂无内容，快去首页生成一条吧")
+    else:
+        files = sorted(os.listdir("knowledge_base"), reverse=True)
+        if not files:
+            st.caption("空空如也")
+        else:
+            for f in files:
+                with st.expander(f"📄 {f}", expanded=False):
+                    with open(f"knowledge_base/{f}", "r", encoding="utf-8") as file:
+                        st.markdown(file.read())
+    
+    st.markdown('</div>', unsafe_allow_html=True)
+
+# --- Tab 3: 我的 (设置区) ---
+with tab_me:
+    st.markdown('<div class="app-card">', unsafe_allow_html=True)
+    st.markdown("### ⚙️ 设置")
+    
+    # 这里的 Key 会保存在内存里
+    current_key = st.session_state.get('user_api_key', '')
+    new_key = st.text_input("DeepSeek API Key", value=current_key, type="password", placeholder="sk-...")
+    
+    if st.button("💾 保存配置"):
+        st.session_state['user_api_key'] = new_key
+        st.toast("✅ Key 已保存 (临时)", icon="🎉")
+        
+    st.caption("注意：本地运行时，Key 仅保存在当前内存中，关闭软件后需重新输入。发给朋友时建议使用云端部署 Secrets。")
+    
+    st.markdown("---")
+    st.markdown("### ℹ️ 关于")
+    st.caption("版本: v2.0 iOS Style")
+    st.caption("内核: Python + DeepSeek + Offline TTS")
+    st.markdown('</div>', unsafe_allow_html=True)
